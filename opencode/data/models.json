@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T14:52:44.226Z",
+  "generated_at": "2026-11-30T18:00:18.297Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -7,7 +7,7 @@
     ],
     "metadata": "https://models.dev/api.json"
   },
-  "total_free": 15,
+  "total_free": 13,
   "providers": [
     {
       "key": "opencode",
@@ -258,9 +258,9 @@
       "label": "OpenCode Go",
       "gateway": "https://opencode.ai/zen/go/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/go/",
-      "catalog_size": 44,
-      "live_count": 37,
-      "count": 4,
+      "catalog_size": 46,
+      "live_count": 35,
+      "count": 2,
       "models": [
         {
           "id": "beam-free",
@@ -282,51 +282,6 @@
           "release_date": "2026-10-05",
           "last_updated": "2026-10-16",
           "canonical_model_id": "reflection/beam-1.0-501b-a23b"
-        },
-        {
-          "id": "hungerg-free",
-          "config_id": "opencode-go/hungerg-free",
-          "name": "HungerG Free",
-          "description": "Stealth reasoning model, free for a limited time",
-          "context": 1000000,
-          "max_output": 65536,
-          "input_modalities": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "open_weights": false,
-          "release_date": "2026-11-24",
-          "last_updated": "2026-11-24",
-          "canonical_model_id": null
-        },
-        {
-          "id": "hy4-flash-free",
-          "config_id": "opencode-go/hy4-flash-free",
-          "name": "Hy4 flash Free",
-          "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
-          "context": 1048576,
-          "max_output": 65536,
-          "input_modalities": [
-            "text",
-            "image"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "open_weights": true,
-          "release_date": "2026-11-16",
-          "last_updated": "2026-11-16",
-          "canonical_model_id": "tencent/hy4-flash"
         },
         {
           "id": "iceman-contributor-free",
