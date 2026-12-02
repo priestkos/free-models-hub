@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T18:00:19.048Z",
+  "generated_at": "2026-12-02T00:53:15.039Z",
   "sources": [
     "https://openrouter.ai/api/v1/models",
     "https://opencode.ai/zen/v1/models",
@@ -13,14 +13,14 @@
       "key": "openrouter",
       "label": "OpenRouter",
       "endpoint": "https://openrouter.ai/api/v1/models",
-      "live_count": 468,
+      "live_count": 469,
       "count": 0
     },
     {
       "key": "opencode",
       "label": "OpenCode Zen",
       "endpoint": "https://opencode.ai/zen/v1/models",
-      "live_count": 110,
+      "live_count": 108,
       "count": 0
     },
     {
@@ -34,14 +34,14 @@
       "key": "nous-portal",
       "label": "Nous Portal",
       "endpoint": "https://inference-api.nousresearch.com/v1/models",
-      "live_count": 408,
+      "live_count": 410,
       "count": 0
     },
     {
       "key": "commandcode",
       "label": "Command Code",
       "endpoint": "https://api.commandcode.ai/provider/v1/models",
-      "live_count": 105,
+      "live_count": 106,
       "count": 1
     }
   ],

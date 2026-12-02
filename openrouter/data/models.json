@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30T18:00:17.441Z",
+  "generated_at": "2026-12-02T00:53:13.995Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "total_models": 468,
+  "total_models": 469,
   "count": 13,
   "models": [
     {
@@ -272,30 +272,6 @@
       "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free"
     },
     {
-      "id": "particle-ai/particle-1:free",
-      "name": "Particle AI: Particle-1 (free)",
-      "provider": "Particle AI",
-      "model": "Particle-1 (free)",
-      "description": "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data...",
-      "context_length": 1048576,
-      "max_completion_tokens": 943718,
-      "modality": "text+image->text",
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "knowledge_cutoff": null,
-      "created": 1793207893,
-      "expiration_date": null,
-      "hugging_face_id": null,
-      "supported_parameters": 19,
-      "is_router": false,
-      "url": "https://openrouter.ai/particle-ai/particle-1:free"
-    },
-    {
       "id": "recursive/flint-v1.0:free",
       "name": "Recursive: Flint (free)",
       "provider": "Recursive",
@@ -317,6 +293,29 @@
       "supported_parameters": 11,
       "is_router": false,
       "url": "https://openrouter.ai/recursive/flint-v1.0:free"
+    },
+    {
+      "id": "scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
+      "provider": "ScaleDown",
+      "model": "Toolcall (free)",
+      "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
+      "context_length": 1000000,
+      "max_completion_tokens": 900000,
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "knowledge_cutoff": null,
+      "created": 1796133865,
+      "expiration_date": null,
+      "hugging_face_id": null,
+      "supported_parameters": 2,
+      "is_router": false,
+      "url": "https://openrouter.ai/scaledown/toolcall:free"
     }
   ]
 }

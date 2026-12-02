@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T18:00:18.297Z",
+  "generated_at": "2026-12-02T00:53:14.342Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -7,38 +7,17 @@
     ],
     "metadata": "https://models.dev/api.json"
   },
-  "total_free": 13,
+  "total_free": 12,
   "providers": [
     {
       "key": "opencode",
       "label": "OpenCode Zen",
       "gateway": "https://opencode.ai/zen/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/models/",
-      "catalog_size": 147,
-      "live_count": 110,
-      "count": 11,
+      "catalog_size": 146,
+      "live_count": 108,
+      "count": 10,
       "models": [
-        {
-          "id": "beam-free",
-          "config_id": "opencode/beam-free",
-          "name": "Beam Free",
-          "description": "Sparse mixture-of-experts reasoning model with 23B active parameters for coding and agentic workflows",
-          "context": 1048576,
-          "max_output": 131072,
-          "input_modalities": [
-            "text"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": false,
-          "open_weights": true,
-          "release_date": "2026-10-05",
-          "last_updated": "2026-10-16",
-          "canonical_model_id": "reflection/beam-1.0-501b-a23b"
-        },
         {
           "id": "big-pickle",
           "config_id": "opencode/big-pickle",
@@ -258,14 +237,14 @@
       "label": "OpenCode Go",
       "gateway": "https://opencode.ai/zen/go/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/go/",
-      "catalog_size": 46,
+      "catalog_size": 45,
       "live_count": 35,
       "count": 2,
       "models": [
         {
-          "id": "beam-free",
-          "config_id": "opencode-go/beam-free",
-          "name": "Beam Free",
+          "id": "beam-contributor",
+          "config_id": "opencode-go/beam-contributor",
+          "name": "Beam Contributor",
           "description": "Sparse mixture-of-experts reasoning model with 23B active parameters for coding and agentic workflows",
           "context": 1048576,
           "max_output": 131072,
@@ -279,8 +258,8 @@
           "tool_call": true,
           "attachment": false,
           "open_weights": true,
-          "release_date": "2026-10-05",
-          "last_updated": "2026-10-16",
+          "release_date": "2026-12-01",
+          "last_updated": "2026-12-01",
           "canonical_model_id": "reflection/beam-1.0-501b-a23b"
         },
         {
