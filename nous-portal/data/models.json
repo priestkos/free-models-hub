@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T06:01:49.658Z",
+  "generated_at": "2026-12-04T14:10:57.619Z",
   "source": "https://inference-api.nousresearch.com/v1/models",
   "portal": "https://portal.nousresearch.com",
-  "total_models": 412,
-  "count": 1,
+  "total_models": 415,
+  "count": 2,
   "models": [
     {
       "id": "stepfun/step-3.7-flash:free",
@@ -30,6 +30,31 @@
       "reasoning": true,
       "tool_call": true,
       "supported_parameters": 14,
+      "url": "https://portal.nousresearch.com"
+    },
+    {
+      "id": "upstage/solar-mini-4-5:free",
+      "name": "Upstage: Solar Mini 4.5 (free)",
+      "provider": "Upstage",
+      "model": "Solar Mini 4.5 (free)",
+      "description": "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 34B total and 3B active parameters and a 524K context window. It is a step...",
+      "context_length": 524288,
+      "max_completion_tokens": 131072,
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "knowledge_cutoff": null,
+      "created": 1795562304,
+      "expiration_date": null,
+      "hugging_face_id": null,
+      "canonical_slug": "upstage/solar-mini-4-5-20261125",
+      "reasoning": false,
+      "tool_call": true,
+      "supported_parameters": 13,
       "url": "https://portal.nousresearch.com"
     }
   ]
