@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T14:10:56.855Z",
+  "generated_at": "2026-12-05T15:00:24.978Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -7,16 +7,16 @@
     ],
     "metadata": "https://models.dev/api.json"
   },
-  "total_free": 12,
+  "total_free": 14,
   "providers": [
     {
       "key": "opencode",
       "label": "OpenCode Zen",
       "gateway": "https://opencode.ai/zen/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/models/",
-      "catalog_size": 146,
-      "live_count": 108,
-      "count": 10,
+      "catalog_size": 148,
+      "live_count": 110,
+      "count": 12,
       "models": [
         {
           "id": "big-pickle",
@@ -228,6 +228,54 @@
           "open_weights": false,
           "release_date": "2026-11-26",
           "last_updated": "2026-11-26",
+          "canonical_model_id": null
+        },
+        {
+          "id": "subq-savant-1.4-free",
+          "config_id": "opencode/subq-savant-1.4-free",
+          "name": "SubQ Savant 1.4 Free",
+          "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
+          "context": 4194304,
+          "max_output": 4194304,
+          "input_modalities": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "reasoning": true,
+          "tool_call": true,
+          "attachment": true,
+          "open_weights": false,
+          "release_date": "2026-12-04",
+          "last_updated": "2026-12-04",
+          "canonical_model_id": "subquadratic/subq-savant-1.4"
+        },
+        {
+          "id": "tinsel-alpha-free",
+          "config_id": "opencode/tinsel-alpha-free",
+          "name": "Tinsel Alpha Free",
+          "description": "Stealth reasoning model, free for a limited time",
+          "context": 1048576,
+          "max_output": 524288,
+          "input_modalities": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "reasoning": true,
+          "tool_call": true,
+          "attachment": true,
+          "open_weights": false,
+          "release_date": "2026-12-04",
+          "last_updated": "2026-12-04",
           "canonical_model_id": null
         }
       ]

@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-04T14:10:57.619Z",
+  "generated_at": "2026-12-05T15:00:25.196Z",
   "source": "https://inference-api.nousresearch.com/v1/models",
   "portal": "https://portal.nousresearch.com",
-  "total_models": 415,
-  "count": 2,
+  "total_models": 413,
+  "count": 3,
   "models": [
     {
       "id": "stepfun/step-3.7-flash:free",
@@ -30,6 +30,35 @@
       "reasoning": true,
       "tool_call": true,
       "supported_parameters": 14,
+      "url": "https://portal.nousresearch.com"
+    },
+    {
+      "id": "stealth/tinsel-alpha",
+      "name": "Tinsel Alpha",
+      "provider": "stealth",
+      "model": "Tinsel Alpha",
+      "description": "Tinsel Alpha is a small model for high-volume coding and tool-use tasks. Use it for focused code edits, tool calls, and pulling key information from documents. In a larger workflow,...",
+      "context_length": 1048576,
+      "max_completion_tokens": 943718,
+      "modality": "text+image+file+audio+video->text",
+      "input_modalities": [
+        "text",
+        "image",
+        "video",
+        "file",
+        "audio"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "knowledge_cutoff": null,
+      "created": 1796352012,
+      "expiration_date": null,
+      "hugging_face_id": null,
+      "canonical_slug": "stealth/tinsel-alpha",
+      "reasoning": true,
+      "tool_call": true,
+      "supported_parameters": 10,
       "url": "https://portal.nousresearch.com"
     },
     {

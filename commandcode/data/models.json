@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-04T14:10:57.919Z",
+  "generated_at": "2026-12-05T15:00:25.356Z",
   "source": "https://api.commandcode.ai/provider/v1/models",
   "catalog": "https://commandcode.ai/models",
-  "total_models": 111,
-  "count": 3,
+  "total_models": 112,
+  "count": 4,
   "models": [
     {
       "id": "reflection/beam-contributor:free",
@@ -12,7 +12,7 @@
       "note": "Free while it lasts.",
       "deal_url": "https://commandcode.ai/models",
       "context_length": 1048576,
-      "created": 1796393457,
+      "created": 1796482825,
       "endpoints": [
         "/chat/completions",
         "/responses"
@@ -30,7 +30,7 @@
       "note": "Free while it lasts.",
       "deal_url": "https://commandcode.ai/models",
       "context_length": 262144,
-      "created": 1796393457,
+      "created": 1796482825,
       "endpoints": [
         "/chat/completions",
         "/responses"
@@ -48,7 +48,25 @@
       "note": "Stealth preview — free while the preview lasts.",
       "deal_url": "https://commandcode.ai/docs/resources/pricing-limits#glyph-cluster-free",
       "context_length": 256000,
-      "created": 1796393457,
+      "created": 1796482825,
+      "endpoints": [
+        "/chat/completions",
+        "/responses"
+      ],
+      "endpoint_labels": [
+        "Chat Completions",
+        "Responses"
+      ],
+      "url": "https://commandcode.ai/models"
+    },
+    {
+      "id": "stealth/tinsel-alpha:free",
+      "name": "Tinsel Alpha",
+      "provider": "Command Code",
+      "note": "Free while it lasts.",
+      "deal_url": "https://commandcode.ai/models",
+      "context_length": 1048576,
+      "created": 1796482825,
       "endpoints": [
         "/chat/completions",
         "/responses"

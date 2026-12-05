@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-04T14:10:56.413Z",
+  "generated_at": "2026-12-05T15:00:24.633Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "total_models": 470,
-  "count": 15,
+  "total_models": 472,
+  "count": 16,
   "models": [
     {
       "id": "baidu/ernie-5.5-flash-preview:free",
@@ -363,6 +363,33 @@
       "supported_parameters": 2,
       "is_router": false,
       "url": "https://openrouter.ai/scaledown/toolcall:free"
+    },
+    {
+      "id": "stealth/tinsel-alpha",
+      "name": "Tinsel Alpha",
+      "provider": "stealth",
+      "model": "Tinsel Alpha",
+      "description": "Tinsel Alpha is a small model for high-volume coding and tool-use tasks. Use it for focused code edits, tool calls, and pulling key information from documents. In a larger workflow,...",
+      "context_length": 1048576,
+      "max_completion_tokens": 943718,
+      "modality": "text+image+file+audio+video->text",
+      "input_modalities": [
+        "text",
+        "image",
+        "video",
+        "file",
+        "audio"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "knowledge_cutoff": null,
+      "created": 1796352012,
+      "expiration_date": null,
+      "hugging_face_id": null,
+      "supported_parameters": 10,
+      "is_router": false,
+      "url": "https://openrouter.ai/stealth/tinsel-alpha"
     }
   ]
 }
