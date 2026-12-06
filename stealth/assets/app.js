@@ -3,11 +3,19 @@
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// Only a finite, non-negative number is formatted; provider strings or markup give null.
 function fmtCtx(n) {
-  if (!n && n !== 0) return null;
+  if (typeof n !== "number" || !Number.isFinite(n) || n < 0) return null;
   if (n >= 1e6) return (Math.round((n / 1e6) * 10) / 10).toString().replace(/\.0$/, "") + "M";
   if (n >= 1000) return Math.round(n / 1000) + "K";
   return String(n);
+}
+
+// A numeric tag such as "Context 131K": skipped unless the value is a real number,
+// and the formatted text is still escaped before it reaches innerHTML.
+function numTag(label, n) {
+  const v = n ? fmtCtx(n) : null;
+  return v ? `<span class="tag">${esc(label)} <b>${esc(v)}</b></span>` : "";
 }
 
 function fmtDate(iso) {
@@ -17,9 +25,14 @@ function fmtDate(iso) {
 
 const state = { models: [], providers: [], filter: "all", q: "", sort: "name" };
 
+// A price shows only as a finite, non-negative number; anything else reads as "?",
+// and a model with no usable price reads as not reported — never as $0.
+const usd = (v) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null);
+
 function priceText(m) {
-  if (!m.price) return "price not reported";
-  const { prompt, completion } = m.price;
+  const p = m.price && typeof m.price === "object" ? m.price : {};
+  const prompt = usd(p.prompt), completion = usd(p.completion);
+  if (prompt === null && completion === null) return "price not reported";
   if (prompt === 0 && completion === 0) return "$0 in / $0 out";
   return `$${prompt ?? "?"} in / $${completion ?? "?"} out`;
 }
@@ -58,7 +71,7 @@ function render(list) {
   grid.innerHTML = list
     .map((m, i) => {
       const tags = [];
-      if (m.context_length) tags.push(`<span class="tag">Context <b>${fmtCtx(m.context_length)}</b></span>`);
+      tags.push(numTag("Context", m.context_length));
       tags.push(`<span class="tag">${esc(priceText(m))}</span>`);
       if (m.reasoning) tags.push(`<span class="tag"><b>reasoning</b></span>`);
       if (m.tool_call) tags.push(`<span class="tag"><b>tools</b></span>`);

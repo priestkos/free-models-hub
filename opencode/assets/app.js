@@ -5,11 +5,19 @@ const MOD_ICON = { text: "Aa", image: "◧", audio: "♪", video: "▶", pdf: "�
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// Only a finite, non-negative number is formatted; provider strings or markup give null.
 function fmtCtx(n) {
-  if (!n && n !== 0) return null;
+  if (typeof n !== "number" || !Number.isFinite(n) || n < 0) return null;
   if (n >= 1e6) return (Math.round((n / 1e6) * 10) / 10).toString().replace(/\.0$/, "") + "M";
   if (n >= 1000) return Math.round(n / 1000) + "K";
   return String(n);
+}
+
+// A numeric tag such as "Context 131K": skipped unless the value is a real number,
+// and the formatted text is still escaped before it reaches innerHTML.
+function numTag(label, n) {
+  const v = n ? fmtCtx(n) : null;
+  return v ? `<span class="tag">${esc(label)} <b>${esc(v)}</b></span>` : "";
 }
 
 function fmtDate(iso) {
@@ -46,8 +54,8 @@ function modalityText(m) {
 
 function cardHTML(m, providerLabel, i) {
   const tags = [];
-  if (m.context) tags.push(`<span class="tag">Context <b>${fmtCtx(m.context)}</b></span>`);
-  if (m.max_output) tags.push(`<span class="tag">Max out <b>${fmtCtx(m.max_output)}</b></span>`);
+  tags.push(numTag("Context", m.context));
+  tags.push(numTag("Max out", m.max_output));
   tags.push(`<span class="tag">${esc(modalityText(m))}</span>`);
   if (m.reasoning) tags.push(`<span class="tag">Reasoning</span>`);
   if (m.tool_call) tags.push(`<span class="tag">Tools</span>`);
@@ -74,12 +82,24 @@ function cardHTML(m, providerLabel, i) {
 </article>`;
 }
 
+// The docs href comes from the catalog data: re-check it here too, so only an https
+// URL on opencode.ai is ever linked; anything else gets the fixed Zen docs page.
+const DOC_FALLBACK = "https://opencode.ai/docs/zen";
+function safeDoc(doc) {
+  if (typeof doc !== "string") return DOC_FALLBACK;
+  try {
+    const u = new URL(doc);
+    if (u.protocol === "https:" && u.hostname === "opencode.ai" && !u.username && !u.password && !u.port) return u.href;
+  } catch {}
+  return DOC_FALLBACK;
+}
+
 function sectionHTML(p, list) {
   return `
 <section class="section" data-provider="${esc(p.key)}">
   <div class="section__head">
     <h2 class="section__title">${esc(p.label)}</h2>
-    <div class="section__meta">${list.length} free of ${p.live_count} on the gateway · <a href="${esc(p.doc)}" target="_blank" rel="noopener">docs ↗</a></div>
+    <div class="section__meta">${esc(list.length)} free of ${esc(p.live_count)} on the gateway · <a href="${esc(safeDoc(p.doc))}" target="_blank" rel="noopener">docs ↗</a></div>
   </div>
   <div class="grid">${list.map((m, i) => cardHTML(m, p.label, i)).join("")}</div>
 </section>`;

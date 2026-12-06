@@ -5,11 +5,19 @@ const MOD_ICON = { text: "Aa", image: "◧", audio: "♪", video: "▶", pdf: "�
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// Only a finite, non-negative number is formatted; provider strings or markup give null.
 function fmtCtx(n) {
-  if (!n && n !== 0) return null;
+  if (typeof n !== "number" || !Number.isFinite(n) || n < 0) return null;
   if (n >= 1e6) return (Math.round((n / 1e6) * 10) / 10).toString().replace(/\.0$/, "") + "M";
   if (n >= 1000) return Math.round(n / 1000) + "K";
   return String(n);
+}
+
+// A numeric tag such as "Context 131K": skipped unless the value is a real number,
+// and the formatted text is still escaped before it reaches innerHTML.
+function numTag(label, n) {
+  const v = n ? fmtCtx(n) : null;
+  return v ? `<span class="tag">${esc(label)} <b>${esc(v)}</b></span>` : "";
 }
 
 function fmtDate(iso) {
@@ -44,13 +52,13 @@ function modalityText(m) {
 
 function cardHTML(m, i) {
   const tags = [];
-  if (m.context_length) tags.push(`<span class="tag">Context <b>${fmtCtx(m.context_length)}</b></span>`);
-  if (m.max_completion_tokens) tags.push(`<span class="tag">Max out <b>${fmtCtx(m.max_completion_tokens)}</b></span>`);
+  tags.push(numTag("Context", m.context_length));
+  tags.push(numTag("Max out", m.max_completion_tokens));
   tags.push(`<span class="tag">${esc(modalityText(m))}</span>`);
   if (m.reasoning) tags.push(`<span class="tag">Reasoning</span>`);
   if (m.tool_call) tags.push(`<span class="tag">Tools</span>`);
   if (m.knowledge_cutoff) tags.push(`<span class="tag">Cutoff <b>${esc(m.knowledge_cutoff)}</b></span>`);
-  if (m.supported_parameters) tags.push(`<span class="tag"><b>${m.supported_parameters}</b> params</span>`);
+  if (m.supported_parameters) tags.push(`<span class="tag"><b>${esc(m.supported_parameters)}</b> params</span>`);
   if (m.expiration_date) tags.push(`<span class="tag warn">Expires ${esc(fmtDate(m.expiration_date))}</span>`);
 
   return `

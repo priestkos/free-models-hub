@@ -26,6 +26,10 @@ const NOTES = {
 
 const isFree = (id) => /(^|[-/:])free$/i.test(id);
 
+// Token counts must be finite non-negative numbers; anything else from the provider
+// (strings, markup, objects) is dropped as unknown.
+const count = (x) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? x : null);
+
 // Refuse an empty or reshaped response, so a bad 200 never replaces the last good catalog.
 function dataOf(body, what) {
   const list = body && body.data;
@@ -56,7 +60,7 @@ export function build(body) {
         provider: "Command Code",
         note: meta.note || "Free while it lasts.",
         deal_url: meta.anchor ? `${DEALS}#${meta.anchor}` : "https://commandcode.ai/models",
-        context_length: m.context_length ?? null,
+        context_length: count(m.context_length),
         created: m.created ?? null,
         endpoints,
         endpoint_labels: endpoints.map((e) => ENDPOINT_LABEL[e] || e),

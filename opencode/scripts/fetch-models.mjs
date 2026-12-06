@@ -22,10 +22,22 @@ const PROVIDERS = [
   { key: "opencode-go", label: "OpenCode Go", gateway: "https://opencode.ai/zen/go/v1/models" },
 ];
 
+// A price is a finite, non-negative number or a plain decimal string. null, blanks,
+// booleans, arrays, hex, negative or non-finite values are unknown (null), never $0 —
+// Number(null), Number("") and Number(false) would all silently read as free.
+const PRICE_RE = /^\s*(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?\s*$/i;
 const num = (x) => {
-  const n = Number(x);
-  return Number.isFinite(n) ? n : null;
+  if (typeof x === "number") return Number.isFinite(x) && x >= 0 ? x : null;
+  if (typeof x === "string" && PRICE_RE.test(x)) {
+    const n = Number(x);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
 };
+
+// Token counts (context, max output) must be finite non-negative numbers; anything
+// else from the provider (strings, markup, objects) is dropped as unknown.
+const count = (x) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? x : null);
 
 // Refuse an empty or reshaped response, so a bad 200 never replaces the last good catalog.
 function dataOf(body, what) {
@@ -57,6 +69,19 @@ const OVERRIDES = {
   },
 };
 
+// The docs link is rendered as an href, so only an https URL on opencode.ai (no
+// credentials, default port) is kept; anything else (javascript:, data:, http:,
+// look-alike hosts, malformed) becomes the fixed Zen docs page.
+const DOC_FALLBACK = "https://opencode.ai/docs/zen";
+function safeDoc(doc) {
+  if (typeof doc !== "string") return DOC_FALLBACK;
+  try {
+    const u = new URL(doc);
+    if (u.protocol === "https:" && u.hostname === "opencode.ai" && !u.username && !u.password && !u.port) return u.href;
+  } catch {}
+  return DOC_FALLBACK;
+}
+
 const titleCase = (id) =>
   id
     .split("-")
@@ -71,8 +96,8 @@ function shape(providerKey, m) {
     config_id: `${providerKey}/${m.id}`,
     name: m.name || titleCase(m.id),
     description: (m.description || "").trim(),
-    context: limit.context ?? null,
-    max_output: limit.output ?? null,
+    context: count(limit.context),
+    max_output: count(limit.output),
     input_modalities: mod.input || [],
     output_modalities: mod.output || [],
     reasoning: !!m.reasoning,
@@ -115,7 +140,7 @@ export function build(dev, gateways) {
       key,
       label,
       gateway,
-      doc: meta.doc || "https://opencode.ai/docs/zen",
+      doc: safeDoc(meta.doc),
       catalog_size: Object.keys(catalog).length,
       live_count: liveIds.size,
       count: models.length,
