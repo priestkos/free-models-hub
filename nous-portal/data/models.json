@@ -1,37 +1,10 @@
 {
-  "generated_at": "2026-12-05T15:00:25.196Z",
+  "generated_at": "2026-12-06T15:00:18.905Z",
   "source": "https://inference-api.nousresearch.com/v1/models",
   "portal": "https://portal.nousresearch.com",
-  "total_models": 413,
-  "count": 3,
+  "total_models": 404,
+  "count": 2,
   "models": [
-    {
-      "id": "stepfun/step-3.7-flash:free",
-      "name": "StepFun: Step 3.7 Flash (free)",
-      "provider": "StepFun",
-      "model": "Step 3.7 Flash (free)",
-      "description": "Step 3.7 Flash is StepFun's latest high-efficiency multimodal Mixture-of-Experts model. It pairs a 196B-parameter language backbone with a vision encoder for native image and video understanding, activating roughly 11B parameters...",
-      "context_length": 256000,
-      "max_completion_tokens": 230400,
-      "modality": "text+image+video->text",
-      "input_modalities": [
-        "text",
-        "image",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "knowledge_cutoff": null,
-      "created": 1779985069,
-      "expiration_date": null,
-      "hugging_face_id": "stepfun-ai/Step-3.7-Flash",
-      "canonical_slug": "stepfun/step-3.7-flash-20260528",
-      "reasoning": true,
-      "tool_call": true,
-      "supported_parameters": 14,
-      "url": "https://portal.nousresearch.com"
-    },
     {
       "id": "stealth/tinsel-alpha",
       "name": "Tinsel Alpha",

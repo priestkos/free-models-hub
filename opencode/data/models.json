@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:00:24.978Z",
+  "generated_at": "2026-12-06T15:00:18.625Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -7,7 +7,7 @@
     ],
     "metadata": "https://models.dev/api.json"
   },
-  "total_free": 14,
+  "total_free": 15,
   "providers": [
     {
       "key": "opencode",
@@ -285,9 +285,9 @@
       "label": "OpenCode Go",
       "gateway": "https://opencode.ai/zen/go/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/go/",
-      "catalog_size": 47,
-      "live_count": 37,
-      "count": 2,
+      "catalog_size": 48,
+      "live_count": 38,
+      "count": 3,
       "models": [
         {
           "id": "beam-contributor",
@@ -330,6 +330,29 @@
           "release_date": "2026-10-24",
           "last_updated": "2026-10-24",
           "canonical_model_id": null
+        },
+        {
+          "id": "subq-savant-1.4-free",
+          "config_id": "opencode-go/subq-savant-1.4-free",
+          "name": "SubQ Savant 1.4 Free",
+          "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
+          "context": 4194304,
+          "max_output": 4194304,
+          "input_modalities": [
+            "text",
+            "image",
+            "pdf"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "reasoning": true,
+          "tool_call": true,
+          "attachment": true,
+          "open_weights": false,
+          "release_date": "2026-12-06",
+          "last_updated": "2026-12-06",
+          "canonical_model_id": "subquadratic/subq-savant-1.4"
         }
       ]
     }
