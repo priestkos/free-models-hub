@@ -71,6 +71,17 @@ test("openrouter/nous/opencode do not treat unknown prices as free", () => {
   }
 });
 
+test("positive prices that underflow float must not be classified as free", () => {
+  const body = { data: [
+    { id: "u/unknown", pricing: { prompt: "1e-9999", completion: "1e-9999" } },
+    { id: "f/free", pricing: ZERO },
+  ] };
+  assert.deepEqual(openrouter(body).models.map(m => m.id), ["f/free"]);
+  assert.deepEqual(nous(body).models.map(m => m.id), ["f/free"]);
+  const dev = { opencode: { models: { u: { id: "u", cost: { input: "1e-9999", output: "1e-9999" } }, f: { id: "f", cost: { input: 0, output: 0 } } } } };
+  assert.deepEqual(opencode(dev, [{data:[{id:"u"},{id:"f"}]},{data:[{id:"q"}]}]).providers[0].models.map(m => m.id), ["f"]);
+});
+
 test("price generators still accept real zero prices: 0, '0', '0.0'", () => {
   for (const z of [0, "0", "0.0", " 0 "]) {
     const body = { data: [{ id: "f/free", pricing: { prompt: z, completion: z } }] };

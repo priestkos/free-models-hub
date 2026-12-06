@@ -17,7 +17,8 @@ const num = (x) => {
   if (typeof x === "number") return Number.isFinite(x) && x >= 0 ? x : null;
   if (typeof x === "string" && PRICE_RE.test(x)) {
     const n = Number(x);
-    return Number.isFinite(n) ? n : null;
+    // A nonzero decimal that underflows to zero is unknown, not free.
+    return Number.isFinite(n) && !(n === 0 && /[1-9]/.test(x.split(/[eE]/)[0])) ? n : null;
   }
   return null;
 };
