@@ -12,7 +12,6 @@ import { build as commandcode } from "../commandcode/scripts/fetch-models.mjs";
 import { build as opencode } from "../opencode/scripts/fetch-models.mjs";
 import { build as stealth } from "../stealth/scripts/fetch-models.mjs";
 
-const fx = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), "utf8"));
 const XSS = '<img src=x onerror=alert(1)>';
 const ZERO = { prompt: "0", completion: "0" };
 
