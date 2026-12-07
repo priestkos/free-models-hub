@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T15:00:18.625Z",
+  "generated_at": "2026-12-07T18:07:23.725Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -14,8 +14,8 @@
       "label": "OpenCode Zen",
       "gateway": "https://opencode.ai/zen/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/models/",
-      "catalog_size": 148,
-      "live_count": 110,
+      "catalog_size": 149,
+      "live_count": 111,
       "count": 12,
       "models": [
         {
@@ -286,7 +286,7 @@
       "gateway": "https://opencode.ai/zen/go/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/go/",
       "catalog_size": 48,
-      "live_count": 38,
+      "live_count": 36,
       "count": 3,
       "models": [
         {
