@@ -51,10 +51,23 @@ const PROVIDERS = [
   },
 ];
 
+// A price is a finite, non-negative number or a plain decimal string. null, blanks,
+// booleans, arrays, hex, negative or non-finite values are unknown (null), never $0 —
+// Number(null), Number("") and Number(false) would all silently read as free.
+const PRICE_RE = /^\s*(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?\s*$/i;
 const num = (x) => {
-  const n = Number(x);
-  return Number.isFinite(n) ? n : null;
+  if (typeof x === "number") return Number.isFinite(x) && x >= 0 ? x : null;
+  if (typeof x === "string" && PRICE_RE.test(x)) {
+    const n = Number(x);
+    // A nonzero decimal that underflows to zero is unknown, not free.
+    return Number.isFinite(n) && !(n === 0 && /[1-9]/.test(x.split(/[eE]/)[0])) ? n : null;
+  }
+  return null;
 };
+
+// Token counts (context, max output) must be finite non-negative numbers; anything
+// else from the provider (strings, markup, objects) is dropped as unknown.
+const count = (x) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? x : null);
 
 // Refuse an empty or reshaped response, so a bad 200 never replaces the last good catalog.
 function dataOf(body, what) {
@@ -80,7 +93,7 @@ function shape(p, m) {
     provider_key: p.key,
     provider: p.label,
     description: (m.description || "").trim(),
-    context_length: m.context_length ?? m.context ?? null,
+    context_length: count(m.context_length) ?? count(m.context),
     // Price per token in USD as reported by the provider; null = not reported.
     price: prompt === null && completion === null ? null : { prompt, completion },
     endpoints,

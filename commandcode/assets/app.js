@@ -3,11 +3,19 @@
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// Only a finite, non-negative number is formatted; provider strings or markup give null.
 function fmtCtx(n) {
-  if (!n && n !== 0) return null;
+  if (typeof n !== "number" || !Number.isFinite(n) || n < 0) return null;
   if (n >= 1e6) return (Math.round((n / 1e6) * 10) / 10).toString().replace(/\.0$/, "") + "M";
   if (n >= 1000) return Math.round(n / 1000) + "K";
   return String(n);
+}
+
+// A numeric tag such as "Context 131K": skipped unless the value is a real number,
+// and the formatted text is still escaped before it reaches innerHTML.
+function numTag(label, n) {
+  const v = n ? fmtCtx(n) : null;
+  return v ? `<span class="tag">${esc(label)} <b>${esc(v)}</b></span>` : "";
 }
 
 function fmtDate(iso) {
@@ -32,7 +40,7 @@ const state = { models: [], filter: "all", q: "", sort: "name" };
 
 function cardHTML(m, i) {
   const tags = [];
-  if (m.context_length) tags.push(`<span class="tag">Context <b>${fmtCtx(m.context_length)}</b></span>`);
+  tags.push(numTag("Context", m.context_length));
   for (const label of m.endpoint_labels) tags.push(`<span class="tag">${esc(label)}</span>`);
   const created = fmtDate(m.created ? m.created * 1000 : null);
   if (created) tags.push(`<span class="tag">Added <b>${esc(created)}</b></span>`);
