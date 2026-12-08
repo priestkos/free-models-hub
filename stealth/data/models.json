@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T21:22:55.668Z",
+  "generated_at": "2026-12-08T09:08:40.043Z",
   "sources": [
     "https://openrouter.ai/api/v1/models",
     "https://opencode.ai/zen/v1/models",
@@ -13,7 +13,7 @@
       "key": "openrouter",
       "label": "OpenRouter",
       "endpoint": "https://openrouter.ai/api/v1/models",
-      "live_count": 470,
+      "live_count": 471,
       "count": 1
     },
     {

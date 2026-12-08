@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-07T21:22:53.932Z",
+  "generated_at": "2026-12-08T09:08:38.931Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "total_models": 470,
+  "total_models": 471,
   "count": 15,
   "models": [
     {
@@ -24,7 +24,7 @@
       "created": 1769917427,
       "expiration_date": null,
       "hugging_face_id": null,
-      "supported_parameters": 20,
+      "supported_parameters": 21,
       "is_router": true,
       "url": "https://openrouter.ai/openrouter/free"
     },
@@ -268,7 +268,7 @@
       "created": 1793207893,
       "expiration_date": null,
       "hugging_face_id": null,
-      "supported_parameters": 19,
+      "supported_parameters": 20,
       "is_router": false,
       "url": "https://openrouter.ai/particle-ai/particle-1:free"
     },
@@ -362,7 +362,7 @@
       ],
       "knowledge_cutoff": null,
       "created": 1796352012,
-      "expiration_date": null,
+      "expiration_date": "2026-12-08",
       "hugging_face_id": null,
       "supported_parameters": 10,
       "is_router": false,

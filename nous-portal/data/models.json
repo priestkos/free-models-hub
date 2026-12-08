@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T21:22:54.898Z",
+  "generated_at": "2026-12-08T09:08:39.526Z",
   "source": "https://inference-api.nousresearch.com/v1/models",
   "portal": "https://portal.nousresearch.com",
   "total_models": 410,
@@ -26,7 +26,7 @@
       ],
       "knowledge_cutoff": null,
       "created": 1796352012,
-      "expiration_date": null,
+      "expiration_date": "2026-12-08",
       "hugging_face_id": null,
       "canonical_slug": "stealth/tinsel-alpha",
       "reasoning": true,
