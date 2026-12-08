@@ -97,9 +97,9 @@ A failed script leaves that catalog's previous `data/models.json` in place. Re-r
 node --test tests/*.mjs
 ```
 
-CI runs `node --test tests/` on Node 20. On Node 22.23 that directory form tries to load `tests` as a module (`Cannot find module …/tests`). Pass the files. Both forms cover the same 12 tests when the runner accepts the directory.
+CI runs `node --test tests/` on Node 20. On Node 22.23 that directory form tries to load `tests` as a module (`Cannot find module …/tests`). Pass the files. Both forms run the same tests when the runner accepts the directory (30 on 8 Dec 2026).
 
-`tests/fetch-models.test.mjs` imports each `build()` and feeds `tests/fixtures/`. `tests/frontend.test.mjs` runs `assets/hub.js` and each catalog's `assets/app.js` in a `vm` with a stub DOM.
+`tests/fetch-models.test.mjs` imports each `build()` and feeds `tests/fixtures/`. `tests/frontend.test.mjs` runs `assets/hub.js` and each catalog's `assets/app.js` in a `vm` with a stub DOM. `tests/untrusted-metadata.test.mjs` checks that provider-controlled numbers, prices and the OpenCode docs link are validated both in the generators and on the pages.
 
 ## Landing page
 
