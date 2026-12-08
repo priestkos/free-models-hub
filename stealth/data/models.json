@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T13:15:53.050Z",
+  "generated_at": "2026-12-08T17:31:30.612Z",
   "sources": [
     "https://openrouter.ai/api/v1/models",
     "https://opencode.ai/zen/v1/models",
@@ -7,14 +7,14 @@
     "https://inference-api.nousresearch.com/v1/models",
     "https://api.commandcode.ai/provider/v1/models"
   ],
-  "count": 4,
+  "count": 3,
   "providers": [
     {
       "key": "openrouter",
       "label": "OpenRouter",
       "endpoint": "https://openrouter.ai/api/v1/models",
-      "live_count": 472,
-      "count": 1
+      "live_count": 476,
+      "count": 0
     },
     {
       "key": "opencode",
@@ -34,18 +34,33 @@
       "key": "nous-portal",
       "label": "Nous Portal",
       "endpoint": "https://inference-api.nousresearch.com/v1/models",
-      "live_count": 411,
-      "count": 1
+      "live_count": 414,
+      "count": 0
     },
     {
       "key": "commandcode",
       "label": "Command Code",
       "endpoint": "https://api.commandcode.ai/provider/v1/models",
-      "live_count": 112,
-      "count": 2
+      "live_count": 113,
+      "count": 3
     }
   ],
   "models": [
+    {
+      "id": "stealth/crux-alpha:free",
+      "name": "Crux Alpha",
+      "provider_key": "commandcode",
+      "provider": "Command Code",
+      "description": "",
+      "context_length": 1048576,
+      "price": null,
+      "endpoints": [
+        "/chat/completions"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "url": "https://commandcode.ai/models"
+    },
     {
       "id": "stealth/glyph-cluster:free",
       "name": "Glyph Cluster",
@@ -77,38 +92,6 @@
       "reasoning": false,
       "tool_call": false,
       "url": "https://commandcode.ai/models"
-    },
-    {
-      "id": "stealth/tinsel-alpha",
-      "name": "Tinsel Alpha",
-      "provider_key": "nous-portal",
-      "provider": "Nous Portal",
-      "description": "Tinsel Alpha is a small model for high-volume coding and tool-use tasks. Use it for focused code edits, tool calls, and pulling key information from documents. In a larger workflow,...",
-      "context_length": 1048576,
-      "price": {
-        "prompt": 0,
-        "completion": 0
-      },
-      "endpoints": [],
-      "reasoning": true,
-      "tool_call": true,
-      "url": "https://portal.nousresearch.com"
-    },
-    {
-      "id": "stealth/tinsel-alpha",
-      "name": "Tinsel Alpha",
-      "provider_key": "openrouter",
-      "provider": "OpenRouter",
-      "description": "Tinsel Alpha is a small model for high-volume coding and tool-use tasks. Use it for focused code edits, tool calls, and pulling key information from documents. In a larger workflow,...",
-      "context_length": 1048576,
-      "price": {
-        "prompt": 0,
-        "completion": 0
-      },
-      "endpoints": [],
-      "reasoning": true,
-      "tool_call": true,
-      "url": "https://openrouter.ai/stealth/tinsel-alpha"
     }
   ]
 }

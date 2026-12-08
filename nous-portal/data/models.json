@@ -1,39 +1,10 @@
 {
-  "generated_at": "2026-12-08T13:15:52.505Z",
+  "generated_at": "2026-12-08T17:31:27.276Z",
   "source": "https://inference-api.nousresearch.com/v1/models",
   "portal": "https://portal.nousresearch.com",
-  "total_models": 411,
-  "count": 2,
+  "total_models": 414,
+  "count": 1,
   "models": [
-    {
-      "id": "stealth/tinsel-alpha",
-      "name": "Tinsel Alpha",
-      "provider": "stealth",
-      "model": "Tinsel Alpha",
-      "description": "Tinsel Alpha is a small model for high-volume coding and tool-use tasks. Use it for focused code edits, tool calls, and pulling key information from documents. In a larger workflow,...",
-      "context_length": 1048576,
-      "max_completion_tokens": 943718,
-      "modality": "text+image+file+audio+video->text",
-      "input_modalities": [
-        "text",
-        "image",
-        "video",
-        "file",
-        "audio"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "knowledge_cutoff": null,
-      "created": 1796352012,
-      "expiration_date": "2026-12-08",
-      "hugging_face_id": null,
-      "canonical_slug": "stealth/tinsel-alpha",
-      "reasoning": true,
-      "tool_call": true,
-      "supported_parameters": 10,
-      "url": "https://portal.nousresearch.com"
-    },
     {
       "id": "upstage/solar-mini-4-5:free",
       "name": "Upstage: Solar Mini 4.5 (free)",

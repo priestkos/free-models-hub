@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T13:15:52.242Z",
+  "generated_at": "2026-12-08T17:31:26.980Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -14,7 +14,7 @@
       "label": "OpenCode Zen",
       "gateway": "https://opencode.ai/zen/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/models/",
-      "catalog_size": 150,
+      "catalog_size": 151,
       "live_count": 111,
       "count": 12,
       "models": [
@@ -167,6 +167,30 @@
           "canonical_model_id": "xiaomi/mimo-v2.6-flash"
         },
         {
+          "id": "muse-ember-1.1-free",
+          "config_id": "opencode/muse-ember-1.1-free",
+          "name": "Muse Ember 1.1 Free",
+          "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+          "context": 1048576,
+          "max_output": 270000,
+          "input_modalities": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "reasoning": true,
+          "tool_call": true,
+          "attachment": true,
+          "open_weights": false,
+          "release_date": "2026-12-08",
+          "last_updated": "2026-12-08",
+          "canonical_model_id": "meta/muse-ember-1.1"
+        },
+        {
           "id": "nemotron-3.5-lightning-free",
           "config_id": "opencode/nemotron-3.5-lightning-free",
           "name": "Nemotron 3.5 Lightning Free",
@@ -252,31 +276,6 @@
           "release_date": "2026-12-04",
           "last_updated": "2026-12-04",
           "canonical_model_id": "subquadratic/subq-savant-1.4"
-        },
-        {
-          "id": "tinsel-alpha-free",
-          "config_id": "opencode/tinsel-alpha-free",
-          "name": "Tinsel Alpha Free",
-          "description": "Stealth reasoning model, free for a limited time",
-          "context": 1048576,
-          "max_output": 524288,
-          "input_modalities": [
-            "text",
-            "image",
-            "video",
-            "audio",
-            "pdf"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "open_weights": false,
-          "release_date": "2026-12-04",
-          "last_updated": "2026-12-04",
-          "canonical_model_id": null
         }
       ]
     },
