@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T17:31:26.980Z",
+  "generated_at": "2026-12-09T19:49:29.826Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -7,15 +7,15 @@
     ],
     "metadata": "https://models.dev/api.json"
   },
-  "total_free": 15,
+  "total_free": 16,
   "providers": [
     {
       "key": "opencode",
       "label": "OpenCode Zen",
       "gateway": "https://opencode.ai/zen/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/models/",
-      "catalog_size": 151,
-      "live_count": 111,
+      "catalog_size": 152,
+      "live_count": 116,
       "count": 12,
       "models": [
         {
@@ -284,9 +284,9 @@
       "label": "OpenCode Go",
       "gateway": "https://opencode.ai/zen/go/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/go/",
-      "catalog_size": 48,
-      "live_count": 36,
-      "count": 3,
+      "catalog_size": 49,
+      "live_count": 37,
+      "count": 4,
       "models": [
         {
           "id": "beam-contributor",
@@ -329,6 +329,30 @@
           "release_date": "2026-10-24",
           "last_updated": "2026-10-24",
           "canonical_model_id": null
+        },
+        {
+          "id": "muse-ember-1.1-free",
+          "config_id": "opencode-go/muse-ember-1.1-free",
+          "name": "Muse Ember 1.1 Free",
+          "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+          "context": 1048576,
+          "max_output": 270000,
+          "input_modalities": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "reasoning": true,
+          "tool_call": true,
+          "attachment": true,
+          "open_weights": false,
+          "release_date": "2026-12-09",
+          "last_updated": "2026-12-09",
+          "canonical_model_id": "meta/muse-ember-1.1"
         },
         {
           "id": "subq-savant-1.4-free",

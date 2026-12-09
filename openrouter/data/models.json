@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-08T17:31:25.979Z",
+  "generated_at": "2026-12-09T19:49:29.339Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "total_models": 476,
+  "total_models": 475,
   "count": 15,
   "models": [
     {
@@ -158,7 +158,7 @@
       "model": "Muse Ember 1.1 (free)",
       "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
       "context_length": 1048576,
-      "max_completion_tokens": 943718,
+      "max_completion_tokens": 524288,
       "modality": "text+image+file+audio+video->text",
       "input_modalities": [
         "text",
@@ -174,7 +174,7 @@
       "created": 1796741635,
       "expiration_date": null,
       "hugging_face_id": null,
-      "supported_parameters": 12,
+      "supported_parameters": 13,
       "is_router": false,
       "url": "https://openrouter.ai/meta/muse-ember-1.1:free"
     },

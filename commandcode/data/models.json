@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-08T17:31:27.578Z",
+  "generated_at": "2026-12-09T19:49:30.506Z",
   "source": "https://api.commandcode.ai/provider/v1/models",
   "catalog": "https://commandcode.ai/models",
-  "total_models": 113,
-  "count": 5,
+  "total_models": 115,
+  "count": 6,
   "models": [
     {
       "id": "reflection/beam-contributor:free",
@@ -12,7 +12,7 @@
       "note": "Free while it lasts.",
       "deal_url": "https://commandcode.ai/models",
       "context_length": 1048576,
-      "created": 1796751087,
+      "created": 1796845770,
       "endpoints": [
         "/chat/completions",
         "/responses"
@@ -30,7 +30,7 @@
       "note": "Free while it lasts.",
       "deal_url": "https://commandcode.ai/models",
       "context_length": 1048576,
-      "created": 1796751087,
+      "created": 1796845770,
       "endpoints": [
         "/chat/completions"
       ],
@@ -46,7 +46,7 @@
       "note": "Free while it lasts.",
       "deal_url": "https://commandcode.ai/models",
       "context_length": 262144,
-      "created": 1796751087,
+      "created": 1796845770,
       "endpoints": [
         "/chat/completions",
         "/responses"
@@ -64,7 +64,7 @@
       "note": "Stealth preview — free while the preview lasts.",
       "deal_url": "https://commandcode.ai/docs/resources/pricing-limits#glyph-cluster-free",
       "context_length": 256000,
-      "created": 1796751087,
+      "created": 1796845770,
       "endpoints": [
         "/chat/completions",
         "/responses"
@@ -76,13 +76,31 @@
       "url": "https://commandcode.ai/models"
     },
     {
-      "id": "stealth/tinsel-alpha:free",
-      "name": "Tinsel Alpha",
+      "id": "meta/muse-ember-1.1:free",
+      "name": "Muse Ember 1.1",
       "provider": "Command Code",
       "note": "Free while it lasts.",
       "deal_url": "https://commandcode.ai/models",
       "context_length": 1048576,
-      "created": 1796751087,
+      "created": 1796845770,
+      "endpoints": [
+        "/chat/completions",
+        "/responses"
+      ],
+      "endpoint_labels": [
+        "Chat Completions",
+        "Responses"
+      ],
+      "url": "https://commandcode.ai/models"
+    },
+    {
+      "id": "subquadratic/subq-savant-1.4:free",
+      "name": "SubQ Savant 1.4",
+      "provider": "Command Code",
+      "note": "Free while it lasts.",
+      "deal_url": "https://commandcode.ai/models",
+      "context_length": 4194304,
+      "created": 1796845770,
       "endpoints": [
         "/chat/completions",
         "/responses"
