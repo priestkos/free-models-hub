@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:49:29.826Z",
+  "generated_at": "2026-12-10T21:46:40.753Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -14,8 +14,8 @@
       "label": "OpenCode Zen",
       "gateway": "https://opencode.ai/zen/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/models/",
-      "catalog_size": 152,
-      "live_count": 116,
+      "catalog_size": 153,
+      "live_count": 117,
       "count": 12,
       "models": [
         {
@@ -62,12 +62,12 @@
           "canonical_model_id": "deepseek/deepseek-v4.1-flash-1017"
         },
         {
-          "id": "flint-40b-free",
-          "config_id": "opencode/flint-40b-free",
-          "name": "Flint 40B Free",
-          "description": "Open-weight mixture-of-experts model with about 2.5B active parameters for local coding agents",
+          "id": "flint-v1.1-free",
+          "config_id": "opencode/flint-v1.1-free",
+          "name": "Flint 1.1 Free",
+          "description": "Recursive's mixture-of-experts coding model, tuned for harness support and tool calling, free for a limited time",
           "context": 262144,
-          "max_output": 65536,
+          "max_output": 262144,
           "input_modalities": [
             "text"
           ],
@@ -78,9 +78,9 @@
           "tool_call": true,
           "attachment": false,
           "open_weights": true,
-          "release_date": "2026-10-21",
-          "last_updated": "2026-10-21",
-          "canonical_model_id": "recursive/flint"
+          "release_date": "2026-12-02",
+          "last_updated": "2026-12-02",
+          "canonical_model_id": "recursive/flint-v1.1"
         },
         {
           "id": "hy4-flash-free",
