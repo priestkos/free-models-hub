@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T21:24:58.767Z",
+  "generated_at": "2026-12-13T20:44:20.123Z",
   "sources": [
     "https://openrouter.ai/api/v1/models",
     "https://opencode.ai/zen/v1/models",
@@ -20,7 +20,7 @@
       "key": "opencode",
       "label": "OpenCode Zen",
       "endpoint": "https://opencode.ai/zen/v1/models",
-      "live_count": 118,
+      "live_count": 128,
       "count": 0
     },
     {
@@ -41,7 +41,7 @@
       "key": "commandcode",
       "label": "Command Code",
       "endpoint": "https://api.commandcode.ai/provider/v1/models",
-      "live_count": 116,
+      "live_count": 115,
       "count": 2
     }
   ],

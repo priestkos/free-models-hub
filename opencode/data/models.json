@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T21:24:58.010Z",
+  "generated_at": "2026-12-13T20:44:19.280Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -15,7 +15,7 @@
       "gateway": "https://opencode.ai/zen/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/models/",
       "catalog_size": 154,
-      "live_count": 118,
+      "live_count": 128,
       "count": 11,
       "models": [
         {
