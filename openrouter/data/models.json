@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-15T00:09:23.718Z",
+  "generated_at": "2026-12-16T01:48:41.852Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "total_models": 469,
-  "count": 16,
+  "total_models": 473,
+  "count": 18,
   "models": [
     {
       "id": "openrouter/free",
@@ -127,6 +127,31 @@
       "supported_parameters": 5,
       "is_router": false,
       "url": "https://openrouter.ai/google/lyria-3-pro-preview"
+    },
+    {
+      "id": "google/lyria-4",
+      "name": "Google: Lyria 4",
+      "provider": "Google",
+      "model": "Lyria 4",
+      "description": "Full-length songs are priced at $0.10 per song. Lyria 4 is Google's music generation model, available through the Gemini API. Generate full-length songs (45 seconds to 5 minutes) in 48...",
+      "context_length": 1048576,
+      "max_completion_tokens": 65536,
+      "modality": "text+audio->text+audio",
+      "input_modalities": [
+        "text",
+        "audio"
+      ],
+      "output_modalities": [
+        "text",
+        "audio"
+      ],
+      "knowledge_cutoff": null,
+      "created": 1797376078,
+      "expiration_date": null,
+      "hugging_face_id": null,
+      "supported_parameters": 5,
+      "is_router": false,
+      "url": "https://openrouter.ai/google/lyria-4"
     },
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -343,6 +368,29 @@
       "supported_parameters": 2,
       "is_router": false,
       "url": "https://openrouter.ai/scaledown/toolcall:free"
+    },
+    {
+      "id": "scaledown/toolcall-fast:free",
+      "name": "ScaleDown: Toolcall Fast (free)",
+      "provider": "ScaleDown",
+      "model": "Toolcall Fast (free)",
+      "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you...",
+      "context_length": 100000,
+      "max_completion_tokens": 90000,
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "knowledge_cutoff": null,
+      "created": 1797356898,
+      "expiration_date": null,
+      "hugging_face_id": null,
+      "supported_parameters": 2,
+      "is_router": false,
+      "url": "https://openrouter.ai/scaledown/toolcall-fast:free"
     },
     {
       "id": "z-ai/glm-5.3:free",
