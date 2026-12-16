@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:48:42.339Z",
+  "generated_at": "2026-12-16T16:35:36.965Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -7,7 +7,7 @@
     ],
     "metadata": "https://models.dev/api.json"
   },
-  "total_free": 15,
+  "total_free": 14,
   "providers": [
     {
       "key": "opencode",
@@ -15,7 +15,7 @@
       "gateway": "https://opencode.ai/zen/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/models/",
       "catalog_size": 155,
-      "live_count": 129,
+      "live_count": 130,
       "count": 11,
       "models": [
         {
@@ -263,9 +263,9 @@
       "label": "OpenCode Go",
       "gateway": "https://opencode.ai/zen/go/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/go/",
-      "catalog_size": 50,
-      "live_count": 38,
-      "count": 4,
+      "catalog_size": 51,
+      "live_count": 37,
+      "count": 3,
       "models": [
         {
           "id": "beam-contributor",
@@ -308,30 +308,6 @@
           "release_date": "2026-10-24",
           "last_updated": "2026-10-24",
           "canonical_model_id": null
-        },
-        {
-          "id": "muse-ember-1.1-free",
-          "config_id": "opencode-go/muse-ember-1.1-free",
-          "name": "Muse Ember 1.1 Free",
-          "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
-          "context": 1048576,
-          "max_output": 270000,
-          "input_modalities": [
-            "text",
-            "image",
-            "video",
-            "pdf"
-          ],
-          "output_modalities": [
-            "text"
-          ],
-          "reasoning": true,
-          "tool_call": true,
-          "attachment": true,
-          "open_weights": false,
-          "release_date": "2026-12-09",
-          "last_updated": "2026-12-09",
-          "canonical_model_id": "meta/muse-ember-1.1"
         },
         {
           "id": "subq-savant-1.4-free",

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T01:48:41.852Z",
+  "generated_at": "2026-12-16T16:35:36.642Z",
   "source": "https://openrouter.ai/api/v1/models",
   "total_models": 473,
-  "count": 18,
+  "count": 17,
   "models": [
     {
       "id": "openrouter/free",
@@ -175,33 +175,6 @@
       "supported_parameters": 19,
       "is_router": false,
       "url": "https://openrouter.ai/liquid/lfm-3-1.7b:free"
-    },
-    {
-      "id": "meta/muse-ember-1.1:free",
-      "name": "Meta: Muse Ember 1.1 (free)",
-      "provider": "Meta",
-      "model": "Muse Ember 1.1 (free)",
-      "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
-      "context_length": 1048576,
-      "max_completion_tokens": 524288,
-      "modality": "text+image+file+audio+video->text",
-      "input_modalities": [
-        "text",
-        "image",
-        "video",
-        "file",
-        "audio"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "knowledge_cutoff": null,
-      "created": 1796741635,
-      "expiration_date": null,
-      "hugging_face_id": null,
-      "supported_parameters": 13,
-      "is_router": false,
-      "url": "https://openrouter.ai/meta/muse-ember-1.1:free"
     },
     {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
