@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T16:35:37.124Z",
+  "generated_at": "2026-12-17T12:13:21.371Z",
   "source": "https://inference-api.nousresearch.com/v1/models",
   "portal": "https://portal.nousresearch.com",
-  "total_models": 413,
+  "total_models": 412,
   "count": 1,
   "models": [
     {
