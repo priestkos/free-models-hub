@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:13:21.082Z",
+  "generated_at": "2026-12-18T11:51:47.458Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -293,7 +293,7 @@
           "config_id": "opencode-go/iceman-contributor-free",
           "name": "Iceman Contributor Free",
           "description": "Stealth model, free for a limited time",
-          "context": 262144,
+          "context": 1048576,
           "max_output": 131072,
           "input_modalities": [
             "text"
