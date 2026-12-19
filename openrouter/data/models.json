@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-18T11:51:46.949Z",
+  "generated_at": "2026-12-19T11:20:49.693Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "total_models": 472,
-  "count": 17,
+  "total_models": 479,
+  "count": 18,
   "models": [
     {
       "id": "openrouter/free",
@@ -24,7 +24,7 @@
       "created": 1769917427,
       "expiration_date": null,
       "hugging_face_id": null,
-      "supported_parameters": 20,
+      "supported_parameters": 21,
       "is_router": true,
       "url": "https://openrouter.ai/openrouter/free"
     },
@@ -272,6 +272,29 @@
       "supported_parameters": 10,
       "is_router": false,
       "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free"
+    },
+    {
+      "id": "prime-intellect/intellect-4:free",
+      "name": "Prime Intellect: INTELLECT-4 (free)",
+      "provider": "Prime Intellect",
+      "model": "INTELLECT-4 (free)",
+      "description": "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for long-running agentic work. It is trained as a recursive language model: it acts by writing...",
+      "context_length": 1048576,
+      "max_completion_tokens": 131072,
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "knowledge_cutoff": null,
+      "created": 1797646072,
+      "expiration_date": null,
+      "hugging_face_id": "PrimeIntellect/INTELLECT-4",
+      "supported_parameters": 13,
+      "is_router": false,
+      "url": "https://openrouter.ai/prime-intellect/intellect-4:free"
     },
     {
       "id": "recursive/flint-v1.1:free",
