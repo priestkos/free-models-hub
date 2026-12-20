@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T05:30:28.319Z",
+  "generated_at": "2026-12-20T11:28:35.132Z",
   "sources": [
     "https://openrouter.ai/api/v1/models",
     "https://opencode.ai/zen/v1/models",
@@ -20,14 +20,14 @@
       "key": "opencode",
       "label": "OpenCode Zen",
       "endpoint": "https://opencode.ai/zen/v1/models",
-      "live_count": 137,
+      "live_count": 140,
       "count": 0
     },
     {
       "key": "opencode-go",
       "label": "OpenCode Go",
       "endpoint": "https://opencode.ai/zen/go/v1/models",
-      "live_count": 38,
+      "live_count": 40,
       "count": 0
     },
     {
