@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Backstop only: each provider fetch has its own 30 s deadline and falls back on its own.
+    timeout-minutes: 15
     # The catalog refresh commits changes back to main.
     permissions:
       contents: write
@@ -83,6 +85,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write

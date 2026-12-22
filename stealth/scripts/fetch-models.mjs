@@ -17,6 +17,9 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const OUT = resolve(ROOT, "data/models.json");
+// Covers the whole request, body included: a provider that stalls or drips fails the script,
+// which then writes nothing and keeps the last good catalog.
+const FETCH_DEADLINE_MS = 30_000;
 
 const PROVIDERS = [
   {
@@ -104,7 +107,7 @@ function shape(p, m) {
 }
 
 async function getJSON(url) {
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
+  const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(FETCH_DEADLINE_MS) });
   if (!res.ok) throw new Error(`${url} -> ${res.status} ${res.statusText}`);
   return res.json();
 }

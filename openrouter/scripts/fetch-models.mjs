@@ -8,6 +8,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const OUT = resolve(ROOT, "data/models.json");
 const API = "https://openrouter.ai/api/v1/models";
+// Covers the whole request, body included: a provider that stalls or drips fails the script,
+// which then writes nothing and keeps the last good catalog.
+const FETCH_DEADLINE_MS = 30_000;
 
 // A price is a finite, non-negative number or a plain decimal string. null, blanks,
 // booleans, arrays, hex, negative or non-finite values are unknown (null), never $0 —
@@ -91,7 +94,7 @@ export function build(body) {
 }
 
 async function main() {
-  const res = await fetch(API, { headers: { Accept: "application/json" } });
+  const res = await fetch(API, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(FETCH_DEADLINE_MS) });
   if (!res.ok) throw new Error(`OpenRouter API responded ${res.status} ${res.statusText}`);
   const out = build(await res.json());
 

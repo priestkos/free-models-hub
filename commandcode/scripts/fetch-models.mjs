@@ -14,6 +14,9 @@ const ROOT = resolve(__dirname, "..");
 const OUT = resolve(ROOT, "data/models.json");
 const API = "https://api.commandcode.ai/provider/v1/models";
 const DEALS = "https://commandcode.ai/docs/resources/pricing-limits";
+// Covers the whole request, body included: a provider that stalls or drips fails the script,
+// which then writes nothing and keeps the last good catalog.
+const FETCH_DEADLINE_MS = 30_000;
 
 // Deal notes for the free models, taken from the Command Code catalog page.
 // Keyed by model id; an unlisted free model still shows, with a generic note.
@@ -81,7 +84,7 @@ export function build(body) {
 }
 
 async function main() {
-  const res = await fetch(API, { headers: { Accept: "application/json" } });
+  const res = await fetch(API, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(FETCH_DEADLINE_MS) });
   if (!res.ok) throw new Error(`Command Code API responded ${res.status} ${res.statusText}`);
   const out = build(await res.json());
 

@@ -16,6 +16,9 @@ const ROOT = resolve(__dirname, "..");
 const OUT = resolve(ROOT, "data/models.json");
 
 const DEV_URL = "https://models.dev/api.json";
+// Covers the whole request, body included: a provider that stalls or drips fails the script,
+// which then writes nothing and keeps the last good catalog.
+const FETCH_DEADLINE_MS = 30_000;
 
 const PROVIDERS = [
   { key: "opencode", label: "OpenCode Zen", gateway: "https://opencode.ai/zen/v1/models" },
@@ -112,7 +115,7 @@ function shape(providerKey, m) {
 }
 
 async function getJSON(url) {
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
+  const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(FETCH_DEADLINE_MS) });
   if (!res.ok) throw new Error(`${url} -> ${res.status} ${res.statusText}`);
   return res.json();
 }
