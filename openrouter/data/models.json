@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-22T14:12:42.695Z",
+  "generated_at": "2026-12-23T12:58:11.864Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "total_models": 489,
-  "count": 19,
+  "total_models": 488,
+  "count": 18,
   "models": [
     {
       "id": "openrouter/free",
@@ -390,29 +390,6 @@
       "url": "https://openrouter.ai/scaledown/toolcall:free"
     },
     {
-      "id": "scaledown/toolcall-fast:free",
-      "name": "ScaleDown: Toolcall Fast (free)",
-      "provider": "ScaleDown",
-      "model": "Toolcall Fast (free)",
-      "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you...",
-      "context_length": 100000,
-      "max_completion_tokens": 90000,
-      "modality": "text->text",
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "knowledge_cutoff": null,
-      "created": 1797356898,
-      "expiration_date": null,
-      "hugging_face_id": null,
-      "supported_parameters": 2,
-      "is_router": false,
-      "url": "https://openrouter.ai/scaledown/toolcall-fast:free"
-    },
-    {
       "id": "z-ai/glm-5.3:free",
       "name": "Z.ai: GLM 5.3 (free)",
       "provider": "Z.ai",
@@ -429,7 +406,7 @@
       ],
       "knowledge_cutoff": null,
       "created": 1787086655,
-      "expiration_date": null,
+      "expiration_date": "2027-01-07",
       "hugging_face_id": "zai-org/GLM-5.3",
       "supported_parameters": 17,
       "is_router": false,
@@ -452,7 +429,7 @@
       ],
       "knowledge_cutoff": null,
       "created": 1787151053,
-      "expiration_date": null,
+      "expiration_date": "2027-01-07",
       "hugging_face_id": null,
       "supported_parameters": 17,
       "is_router": false,

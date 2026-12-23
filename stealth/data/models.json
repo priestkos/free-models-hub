@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T14:12:44.083Z",
+  "generated_at": "2026-12-23T12:58:13.321Z",
   "sources": [
     "https://openrouter.ai/api/v1/models",
     "https://opencode.ai/zen/v1/models",
@@ -7,13 +7,13 @@
     "https://inference-api.nousresearch.com/v1/models",
     "https://api.commandcode.ai/provider/v1/models"
   ],
-  "count": 1,
+  "count": 2,
   "providers": [
     {
       "key": "openrouter",
       "label": "OpenRouter",
       "endpoint": "https://openrouter.ai/api/v1/models",
-      "live_count": 489,
+      "live_count": 488,
       "count": 0
     },
     {
@@ -27,25 +27,40 @@
       "key": "opencode-go",
       "label": "OpenCode Go",
       "endpoint": "https://opencode.ai/zen/go/v1/models",
-      "live_count": 40,
+      "live_count": 41,
       "count": 0
     },
     {
       "key": "nous-portal",
       "label": "Nous Portal",
       "endpoint": "https://inference-api.nousresearch.com/v1/models",
-      "live_count": 429,
+      "live_count": 430,
       "count": 0
     },
     {
       "key": "commandcode",
       "label": "Command Code",
       "endpoint": "https://api.commandcode.ai/provider/v1/models",
-      "live_count": 117,
-      "count": 1
+      "live_count": 118,
+      "count": 2
     }
   ],
   "models": [
+    {
+      "id": "stealth/crux-alpha:free",
+      "name": "Crux Alpha",
+      "provider_key": "commandcode",
+      "provider": "Command Code",
+      "description": "",
+      "context_length": 1048576,
+      "price": null,
+      "endpoints": [
+        "/chat/completions"
+      ],
+      "reasoning": false,
+      "tool_call": false,
+      "url": "https://commandcode.ai/models"
+    },
     {
       "id": "stealth/glyph-cluster:free",
       "name": "Glyph Cluster",
