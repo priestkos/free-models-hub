@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T12:58:11.864Z",
+  "generated_at": "2026-12-24T13:03:21.372Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "total_models": 488,
+  "total_models": 489,
   "count": 18,
   "models": [
     {
@@ -406,7 +406,7 @@
       ],
       "knowledge_cutoff": null,
       "created": 1787086655,
-      "expiration_date": "2027-01-07",
+      "expiration_date": null,
       "hugging_face_id": "zai-org/GLM-5.3",
       "supported_parameters": 17,
       "is_router": false,
@@ -429,7 +429,7 @@
       ],
       "knowledge_cutoff": null,
       "created": 1787151053,
-      "expiration_date": "2027-01-07",
+      "expiration_date": null,
       "hugging_face_id": null,
       "supported_parameters": 17,
       "is_router": false,
