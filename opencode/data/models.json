@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T13:03:21.736Z",
+  "generated_at": "2026-12-25T12:55:32.468Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -14,7 +14,7 @@
       "label": "OpenCode Zen",
       "gateway": "https://opencode.ai/zen/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/models/",
-      "catalog_size": 164,
+      "catalog_size": 166,
       "live_count": 145,
       "count": 10,
       "models": [
@@ -219,15 +219,14 @@
           "context": 1048576,
           "max_output": 131072,
           "input_modalities": [
-            "text",
-            "image"
+            "text"
           ],
           "output_modalities": [
             "text"
           ],
           "reasoning": true,
           "tool_call": true,
-          "attachment": true,
+          "attachment": false,
           "open_weights": true,
           "release_date": "2026-10-15",
           "last_updated": "2026-10-15",
