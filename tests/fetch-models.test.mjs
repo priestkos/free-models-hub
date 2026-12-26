@@ -41,6 +41,20 @@ test("opencode: $0 catalog models plus -free ids the catalog lacks", () => {
   assert.equal(out.total_free, 4);
 });
 
+test("opencode rejects a price record that names another gateway id", () => {
+  const dev = fx("modelsdev");
+  const gateways = [fx("opencode-zen"), fx("opencode-go")];
+  dev.opencode.models.zero.id = "paid";
+  assert.throws(() => opencode(dev, gateways), /id mismatch/);
+});
+
+test("opencode uses the gateway id when the metadata omits it", () => {
+  const dev = fx("modelsdev");
+  delete dev.opencode.models.zero.id;
+  const [zen] = opencode(dev, [fx("opencode-zen"), fx("opencode-go")]).providers;
+  assert.equal(zen.models.find((m) => m.id === "zero")?.config_id, "opencode/zero");
+});
+
 test("stealth collects stealth/ models from every provider", () => {
   const out = stealth(stealthBodies());
   assert.deepEqual(ids(out), ["stealth/ghost", "stealth/glyph-cluster:free", "stealth/go-ghost"]);
