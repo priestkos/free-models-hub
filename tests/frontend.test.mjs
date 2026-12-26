@@ -34,6 +34,46 @@ test("fmtDate shows a dash, not 'Invalid Date', for bad or missing dates", () =>
   assert.equal(run("assets/hub.js").ctx.fmtDate(undefined), "—");
 });
 
+for (const site of ["opencode", "nous-portal", "commandcode"]) {
+  test(`${site}: Copy reports the actual result and resets after repeated clicks`, async () => {
+    const { ctx } = run(`${site}/assets/app.js`);
+    const timers = new Set();
+    const classes = new Set();
+    const button = {
+      dataset: { copy: "model/id" }, lastChild: { textContent: " Copy id" },
+      classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c) },
+      addEventListener(event, handler) { this[event] = handler; },
+    };
+    let mode, selected, attempted;
+    ctx.setTimeout = (fn) => { timers.add(fn); return fn; };
+    ctx.clearTimeout = (fn) => timers.delete(fn);
+    ctx.navigator = { clipboard: { async writeText(text) {
+      attempted = text;
+      if (mode !== "direct") throw Error("denied");
+    } } };
+    ctx.document.querySelectorAll = (s) => s === "[data-copy]" ? [button] : [];
+    ctx.document.body = { appendChild() {} };
+    ctx.document.createElement = () => ({ style: {}, select() { selected = this.value; }, remove() {} });
+    ctx.document.execCommand = (command) => {
+      if (mode === "throws") throw Error("blocked");
+      return command === "copy" && mode === "fallback";
+    };
+    ctx.wireCopy();
+    for (mode of ["direct", "fallback", "false", "throws"]) {
+      attempted = selected = null;
+      await button.click();
+      assert.equal(attempted, button.dataset.copy);
+      assert.equal(selected, mode === "direct" ? null : button.dataset.copy);
+      const success = mode === "direct" || mode === "fallback";
+      assert.equal(button.lastChild.textContent.trim(), success ? "Copied" : "Copy failed", mode);
+      assert.equal(classes.has("copied"), success);
+    }
+    assert.equal(timers.size, 1);
+    for (const reset of timers) reset();
+    assert.equal(button.lastChild.textContent, " Copy id");
+  });
+}
+
 test("hub: a missing site card does not stop the totals", async () => {
   const data = (path) => JSON.parse(read(path.replace(/^\//, "")));
   const { els } = run("assets/hub.js", {

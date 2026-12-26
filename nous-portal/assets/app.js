@@ -113,27 +113,39 @@ function apply() {
   wireCopy();
 }
 
+async function copyId(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try {
+      ta.select();
+      return document.execCommand("copy") === true;
+    } catch {
+      return false;
+    } finally {
+      ta.remove();
+    }
+  }
+}
+
 function wireCopy() {
   document.querySelectorAll("[data-copy]").forEach((btn) => {
+    const node = btn.lastChild;
+    const original = node.textContent;
+    let timer;
     btn.addEventListener("click", async () => {
-      const text = btn.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); } catch {}
-        ta.remove();
-      }
-      const node = btn.lastChild;
-      const original = node.textContent;
-      btn.classList.add("copied");
-      node.textContent = " Copied";
-      setTimeout(() => {
+      const copied = await copyId(btn.dataset.copy);
+      clearTimeout(timer);
+      if (copied) btn.classList.add("copied");
+      else btn.classList.remove("copied");
+      node.textContent = copied ? " Copied" : " Copy failed";
+      timer = setTimeout(() => {
         btn.classList.remove("copied");
         node.textContent = original;
       }, 1200);
