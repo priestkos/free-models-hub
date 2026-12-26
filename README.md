@@ -24,7 +24,7 @@ site files live in one place instead of five.
 | `<site>/index.html`, `<site>/assets/` | Each catalog's page (vanilla HTML/CSS/JS, no build step). |
 | `<site>/scripts/fetch-models.mjs` | That catalog's generator. Exports `build()` for tests. Run as a script, it pulls the live API and writes `data/models.json`. No dependencies. Node 18+. |
 | `<site>/data/models.json` | Generated snapshot the page loads. |
-| `tests/` | Fixture tests for every `build()` and for the page scripts. No network. |
+| `tests/` | Fixture tests for the generators and pages. The refresh tests use a local loopback server, not live providers. |
 | `.github/workflows/deploy.yml` | Tests, refreshes all five generators, commits the data back, assembles `_site/`, publishes to GitHub Pages. Runs on push to `main`, daily at 06:00 UTC, and on demand. |
 
 Paths are relative, so every catalog works both under `https://…/free-models-hub/<site>/` and in its
@@ -47,6 +47,14 @@ Each generator filters the live API itself.
 | Stealth | The id starts with `stealth/` (any case), or the display name starts with the word `Stealth`. Five live lists are read: OpenRouter, OpenCode Zen, OpenCode Go, Nous, Command Code. | A provider may contribute zero Stealth models. The file is still written when every response was a non-empty `data[]` of models with string ids. |
 
 `generated_at` is stamped on every successful write, so a refresh changes `data/models.json` even when the model list is the same. The daily commit is expected.
+
+### Reading a model card
+
+OpenCode uses the gateway ID for the price lookup and the ID you copy. If a models.dev record names a different ID, the refresh stops and keeps the previous snapshot.
+
+OpenCode, OpenRouter and Nous expect lists of nonblank strings for input and output types. A malformed list stops that catalog’s refresh. A missing list is fine. OpenCode shows `unknown` when both lists are empty. The Text filter requires an explicit text input.
+
+On OpenCode, Nous and Command Code, **Copy id** shows **Copied** only when the browser reports success. If it says **Copy failed**, select the ID on the card and copy it manually.
 
 ### Stealth reasoning flag
 
@@ -83,21 +91,21 @@ gh workflow run "Deploy to GitHub Pages"
 ## Local preview
 
 ```bash
-for s in openrouter opencode nous-portal commandcode stealth; do node "$s/scripts/fetch-models.mjs"; done
+
 python -m http.server 8000          # then open http://localhost:8000
 ```
 
 The pages must be served over HTTP. Opening them from disk blocks the JSON fetches.
 
-A failed script leaves that catalog's previous `data/models.json` in place. Re-run the one that failed.
+Preview uses the saved snapshots. To refresh one catalog from its live API, run its script, for example `node opencode/scripts/fetch-models.mjs`. If it fails, the previous snapshot stays in place.
 
 ## Tests
 
 ```bash
-node --test tests/*.mjs
+node --test --test-concurrency=1 --test-reporter=tap tests/*.test.mjs
 ```
 
-CI runs `node --test tests/` on Node 20. On Node 22.23 that directory form tries to load `tests` as a module (`Cannot find module …/tests`). Pass the files. Both forms run the same tests when the runner accepts the directory (30 on 8 Dec 2026).
+Use the file pattern above rather than passing the `tests/` directory. Some Node versions treat the directory as a module.
 
 `tests/fetch-models.test.mjs` imports each `build()` and feeds `tests/fixtures/`. `tests/frontend.test.mjs` runs `assets/hub.js` and each catalog's `assets/app.js` in a `vm` with a stub DOM. `tests/untrusted-metadata.test.mjs` checks that provider-controlled numbers, prices and the OpenCode docs link are validated both in the generators and on the pages.
 
@@ -107,7 +115,7 @@ CI runs `node --test tests/` on Node 20. On Node 22.23 that directory form tries
 
 - OpenCode's count is the sum of `providers[].count`. When `providers` is present, `total_free` is ignored. A flat catalog uses `count`, then `total_free`, then `models.length`.
 - Previews show up to four model names. OpenCode names are read from each provider's `models`.
-- The Stealth banner reads `stealth/data/models.json` (`count`, otherwise `models.length`). Those models already sit inside the provider catalogs, so the banner is kept out of `[data-total]`.
+- The Stealth banner reads `stealth/data/models.json` (`count`, otherwise `models.length`). Stealth matches names and IDs, not prices. A model can appear there without appearing in a free catalog, so the banner does not count toward `[data-total]`.
 - A missing `.site-card[data-site="…"]` is skipped. The other catalogs still total. `index.html` is expected to have a card for every path in `SITES`.
 - A failed fetch shows `—` and `count unavailable` on that card. The headline names how many catalogs failed. When all four fail it reads `Live counts unavailable — open a catalog below`.
 - A missing or unparseable `generated_at` renders as `—` (an em dash). The same `fmtDate` is on every catalog page. A valid stamp renders like `Nov 11, 2026`.
@@ -115,7 +123,7 @@ CI runs `node --test tests/` on Node 20. On Node 22.23 that directory form tries
 ## Pitfalls
 
 - Editing `data/models.json` on `main` by hand gets overwritten on the next successful refresh, including `generated_at`.
-- An empty Command Code or Stealth page can be a real empty result. An empty OpenRouter, Nous, or OpenCode file on disk is the previous good snapshot: those generators refuse to write zero free models.
+- Command Code and Stealth can publish empty lists. OpenRouter, Nous and OpenCode keep their previous snapshots if they find no free models.
 - Stealth is fail-closed across providers. One empty or reshaped API response keeps the previous Stealth file, including providers that would have succeeded.
 - OpenCode's `-free` suffix applies to ids missing from `models.dev`. An id that is in the catalog is kept or dropped by its cost fields.
 - A data commit on `main` with `[skip ci]` updates the snapshot and does not redeploy by itself. The workflow that created the commit is the one that publishes.
