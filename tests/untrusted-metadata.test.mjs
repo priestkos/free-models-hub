@@ -141,6 +141,48 @@ async function render(site, data) {
   return { ctx, html: Object.values(els).map((e) => e.innerHTML).join("\n") };
 }
 
+const fixture = (name) => JSON.parse(read(`tests/fixtures/${name}.json`));
+function buildOpenCode(modalities) {
+  const dev = fixture("modelsdev");
+  dev.opencode.models.zero.modalities = modalities;
+  return opencode(dev, [fixture("opencode-zen"), fixture("opencode-go")]);
+}
+
+for (const [site, build] of [["openrouter", openrouter], ["nous-portal", nous], ["opencode", buildOpenCode]]) {
+  const generate = (input, output) => site === "opencode"
+    ? build({ input, output })
+    : build({ data: [{ id: "zero", pricing: ZERO, architecture: { input_modalities: input, output_modalities: output } }] });
+
+  test(`${site}: reject malformed input and output lists`, () => {
+    for (const bad of ["text", false, {}, [null], ["text", 1], ["  "]]) {
+      assert.throws(() => generate([], bad), /modalities/);
+      assert.throws(() => generate(bad, []), /modalities/);
+    }
+  });
+
+  test(`${site}: stale malformed lists cannot break the page or enable Text`, async () => {
+    const data = generate([], []);
+    const model = (data.models ?? data.providers[0].models).find((m) => m.id === "zero");
+    model.input_modalities = "text";
+    model.output_modalities = {};
+    const { html } = await render(site, data);
+    assert.match(html, /<article class="card/);
+    assert.doesNotMatch(html, /data-cat="text"/);
+  });
+}
+
+test("OpenCode renders generated IDs and only counts explicit text inputs", async () => {
+  const data = buildOpenCode({ input: ["text"], output: ["audio"] });
+  const { html, ctx } = await render("opencode", JSON.parse(JSON.stringify(data)));
+  assert.equal(html.match(/data-copy=/g)?.length, 4);
+  assert.match(html, /data-copy="opencode\/zero"/);
+  assert.match(html, /Aa text.*audio/);
+  const jev = html.split("<article").find((card) => card.includes("opencode/jev-1.13-free"));
+  assert.match(jev, />unknown<\/span>/);
+  const text = vm.runInContext('CATS.find(c => c.key === "text")', ctx);
+  assert.deepEqual(data.providers.flatMap((p) => p.models.filter(text.test).map((m) => m.id)), ["zero"]);
+});
+
 const hostileModel = { id: "a/x", name: "A: X", provider: "A", model: "X", description: "d", url: "https://example.com",
   config_id: "opencode/x", note: "n", deal_url: "https://commandcode.ai/models", provider_key: "openrouter",
   context_length: XSS, max_completion_tokens: XSS, context: XSS, max_output: XSS, supported_parameters: XSS,

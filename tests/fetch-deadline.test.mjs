@@ -46,12 +46,12 @@ const SERVERS = {
   },
 };
 
-async function refresh(site, behaviour) {
+async function refresh(site, behaviour, bodies = BODIES) {
   const dir = mkdtempSync(join(tmpdir(), "fetch-deadline-"));
   const server = createServer((req, res) => {
     const url = new URL(req.url, "http://loopback").searchParams.get("url");
     res.writeHead(200, { "content-type": "application/json" });
-    SERVERS[behaviour](res, BODIES[url]);
+    SERVERS[behaviour](res, bodies[url]);
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   try {
@@ -81,6 +81,15 @@ async function refresh(site, behaviour) {
 }
 
 const lines = (output, key) => [...output.matchAll(new RegExp(`^${key}=(.*)$`, "gm"))].map((m) => m[1]);
+
+test("opencode: a malformed output list leaves the previous snapshot intact", async () => {
+  const dev = JSON.parse(fixture("modelsdev"));
+  dev.opencode.models.zero.modalities = { output: "text" };
+  const run = await refresh("opencode", "answers", { ...BODIES, "https://models.dev/api.json": JSON.stringify(dev) });
+  assert.equal(run.code, 1, run.output);
+  assert.match(run.output, /modalities/);
+  assert.equal(run.catalog, LAST_GOOD);
+});
 
 for (const site of SITES) {
   test(`${site}: a provider that answers replaces the catalog, with a deadline on every fetch`, async () => {

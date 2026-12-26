@@ -36,6 +36,14 @@ const CATS = [
 
 const state = { models: [], filter: "all", q: "", sort: "name" };
 
+// Older snapshots may contain malformed lists. Use the same values for chips and cards.
+function normalizeModalities(m) {
+  for (const key of ["input_modalities", "output_modalities"]) {
+    const list = m[key];
+    if (!Array.isArray(list) || !list.every((x) => typeof x === "string" && x.trim())) m[key] = [];
+  }
+}
+
 function modalityText(m) {
   const io = [...m.input_modalities, ...m.output_modalities.filter((o) => !m.input_modalities.includes(o))];
   if (io.length === 0) return m.modality || "—";
@@ -139,6 +147,7 @@ async function init() {
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     state.models = data.models || [];
+    state.models.forEach(normalizeModalities);
     renderStats(data);
     renderChips();
     document.getElementById("q").addEventListener("input", (e) => {

@@ -30,6 +30,14 @@ const num = (x) => {
 // else from the provider (strings, markup, objects) is dropped as unknown.
 const count = (x) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? x : null);
 
+function modalities(list, id) {
+  if (list === undefined) return [];
+  if (!Array.isArray(list) || !list.every((x) => typeof x === "string" && x.trim())) {
+    throw new Error(`${id}: expected modalities to be an array of nonblank strings`);
+  }
+  return list;
+}
+
 // Refuse an empty or reshaped response, so a bad 200 never replaces the last good catalog.
 function dataOf(body, what) {
   const list = body && body.data;
@@ -67,8 +75,8 @@ export function build(body) {
         context_length: count(m.context_length),
         max_completion_tokens: count(tp.max_completion_tokens),
         modality: arch.modality || null,
-        input_modalities: arch.input_modalities || [],
-        output_modalities: arch.output_modalities || [],
+        input_modalities: modalities(arch.input_modalities, m.id),
+        output_modalities: modalities(arch.output_modalities, m.id),
         knowledge_cutoff: m.knowledge_cutoff ?? null,
         created: m.created ?? null,
         expiration_date: m.expiration_date ?? null,

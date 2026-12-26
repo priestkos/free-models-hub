@@ -43,6 +43,14 @@ const num = (x) => {
 // else from the provider (strings, markup, objects) is dropped as unknown.
 const count = (x) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? x : null);
 
+function modalities(list, id) {
+  if (list === undefined) return [];
+  if (!Array.isArray(list) || !list.every((x) => typeof x === "string" && x.trim())) {
+    throw new Error(`${id}: expected modalities to be an array of nonblank strings`);
+  }
+  return list;
+}
+
 // Refuse an empty or reshaped response, so a bad 200 never replaces the last good catalog.
 function dataOf(body, what) {
   const list = body && body.data;
@@ -102,8 +110,8 @@ function shape(providerKey, m) {
     description: (m.description || "").trim(),
     context: count(limit.context),
     max_output: count(limit.output),
-    input_modalities: mod.input || [],
-    output_modalities: mod.output || [],
+    input_modalities: modalities(mod.input, m.id),
+    output_modalities: modalities(mod.output, m.id),
     reasoning: !!m.reasoning,
     tool_call: !!m.tool_call,
     attachment: !!m.attachment,
