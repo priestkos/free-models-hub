@@ -140,12 +140,15 @@ export function build(dev, gateways) {
     const models = [];
 
     for (const id of liveIds) {
-      const listed = Object.hasOwn(catalog, id);
       const m = catalog[id];
-      if (listed && m?.id !== undefined && m.id !== id) {
-        throw new Error(`models.dev: id mismatch for ${key}/${id}`);
+      if (Object.hasOwn(catalog, id)) {
+        if (m?.id !== undefined && m.id !== id) {
+          throw new Error(`models.dev: id mismatch for ${key}/${id}`);
+        }
+        if (!m || !isZeroCost(m)) continue;
+      } else if (!looksFree(id)) {
+        continue;
       }
-      if (listed ? !m || !isZeroCost(m) : !looksFree(id)) continue;
       models.push(shape(key, { ...m, ...OVERRIDES[id], id }));
     }
     // Any catalog entry the gateway did not report is treated as retired.

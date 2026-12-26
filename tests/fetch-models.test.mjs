@@ -55,6 +55,17 @@ test("opencode uses the gateway id when the metadata omits it", () => {
   assert.equal(zen.models.find((m) => m.id === "zero")?.config_id, "opencode/zero");
 });
 
+test("opencode only falls back to names for missing records, even on Go", () => {
+  const dev = fx("modelsdev");
+  dev["opencode-go"].models = {
+    "paid-free": { cost: { input: 1, output: 0 } },
+    "unknown-free": null,
+  };
+  const go = { data: ["paid-free", "unknown-free", "big-pickle", "new-free"].map((id) => ({ id })) };
+  const out = opencode(dev, [fx("opencode-zen"), go]);
+  assert.deepEqual(ids(out.providers[1]), ["big-pickle", "new-free"]);
+});
+
 test("stealth collects stealth/ models from every provider", () => {
   const out = stealth(stealthBodies());
   assert.deepEqual(ids(out), ["stealth/ghost", "stealth/glyph-cluster:free", "stealth/go-ghost"]);
