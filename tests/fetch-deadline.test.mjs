@@ -59,10 +59,12 @@ async function refresh(site, behaviour, bodies = BODIES) {
     const script = join(dir, site, "scripts/fetch-models.mjs");
     mkdirSync(join(dir, site, "data"), { recursive: true });
     cpSync(repo(`${site}/scripts`), join(dir, site, "scripts"), { recursive: true });
+    cpSync(repo("scripts/read-catalog.mjs"), join(dir, "scripts/read-catalog.mjs"));
     writeFileSync(catalog, LAST_GOOD);
     writeFileSync(join(dir, "preload.mjs"), PRELOAD);
 
     const child = spawn(process.execPath, ["--import", pathToFileURL(join(dir, "preload.mjs")).href, script], {
+      windowsHide: true,
       env: { ...process.env, LOOPBACK: `http://127.0.0.1:${server.address().port}`, CAP_MS: behaviour === "answers" ? "60000" : "300" },
     });
     let output = "";

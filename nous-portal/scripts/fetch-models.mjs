@@ -5,10 +5,11 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readCatalog } from "../../scripts/read-catalog.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
-const OUT = resolve(ROOT, "data/models.json");
+const DEFAULT_OUT = resolve(ROOT, "data/models.json");
 const API = "https://inference-api.nousresearch.com/v1/models";
 // Covers the whole request, body included: a provider that stalls or drips fails the script,
 // which then writes nothing and keeps the last good catalog.
@@ -98,10 +99,10 @@ export function build(body) {
   return out;
 }
 
-async function main() {
+export async function main(OUT = DEFAULT_OUT) {
   const res = await fetch(API, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(FETCH_DEADLINE_MS) });
   if (!res.ok) throw new Error(`Nous API responded ${res.status} ${res.statusText}`);
-  const out = build(await res.json());
+  const out = build(await readCatalog(res));
 
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");

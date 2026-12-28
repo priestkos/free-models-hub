@@ -13,10 +13,11 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readCatalog } from "../../scripts/read-catalog.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
-const OUT = resolve(ROOT, "data/models.json");
+const DEFAULT_OUT = resolve(ROOT, "data/models.json");
 // Covers the whole request, body included: a provider that stalls or drips fails the script,
 // which then writes nothing and keeps the last good catalog.
 const FETCH_DEADLINE_MS = 30_000;
@@ -109,7 +110,7 @@ function shape(p, m) {
 async function getJSON(url) {
   const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(FETCH_DEADLINE_MS) });
   if (!res.ok) throw new Error(`${url} -> ${res.status} ${res.statusText}`);
-  return res.json();
+  return readCatalog(res);
 }
 
 // bodies: one /models response body per PROVIDERS entry, in order.
@@ -140,7 +141,7 @@ export function build(bodies) {
   return out;
 }
 
-async function main() {
+export async function main(OUT = DEFAULT_OUT) {
   const out = build(await Promise.all(PROVIDERS.map((p) => getJSON(p.endpoint))));
   const { models, providers } = out;
 

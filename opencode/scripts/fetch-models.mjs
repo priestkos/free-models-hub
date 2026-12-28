@@ -10,10 +10,11 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readCatalog } from "../../scripts/read-catalog.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
-const OUT = resolve(ROOT, "data/models.json");
+const DEFAULT_OUT = resolve(ROOT, "data/models.json");
 
 const DEV_URL = "https://models.dev/api.json";
 // Covers the whole request, body included: a provider that stalls or drips fails the script,
@@ -125,7 +126,7 @@ function shape(providerKey, m) {
 async function getJSON(url) {
   const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(FETCH_DEADLINE_MS) });
   if (!res.ok) throw new Error(`${url} -> ${res.status} ${res.statusText}`);
-  return res.json();
+  return readCatalog(res);
 }
 
 // dev: the models.dev catalog; gateways: one /models body per PROVIDERS entry.
@@ -177,7 +178,7 @@ export function build(dev, gateways) {
   return out;
 }
 
-async function main() {
+export async function main(OUT = DEFAULT_OUT) {
   const [dev, ...gateways] = await Promise.all([
     getJSON(DEV_URL),
     ...PROVIDERS.map((p) => getJSON(p.gateway)),
