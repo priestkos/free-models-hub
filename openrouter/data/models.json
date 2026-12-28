@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-27T12:29:18.516Z",
+  "generated_at": "2026-12-28T15:13:05.811Z",
   "source": "https://openrouter.ai/api/v1/models",
-  "total_models": 496,
+  "total_models": 491,
   "count": 18,
   "models": [
     {
@@ -172,7 +172,7 @@
       "created": 1794009477,
       "expiration_date": null,
       "hugging_face_id": "LiquidAI/LFM3-1.7B",
-      "supported_parameters": 19,
+      "supported_parameters": 20,
       "is_router": false,
       "url": "https://openrouter.ai/liquid/lfm-3-1.7b:free"
     },
