@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T13:30:34.918Z",
+  "generated_at": "2026-12-31T13:46:01.391Z",
   "sources": {
     "availability": [
       "https://opencode.ai/zen/v1/models",
@@ -7,16 +7,16 @@
     ],
     "metadata": "https://models.dev/api.json"
   },
-  "total_free": 12,
+  "total_free": 13,
   "providers": [
     {
       "key": "opencode",
       "label": "OpenCode Zen",
       "gateway": "https://opencode.ai/zen/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/models/",
-      "catalog_size": 166,
-      "live_count": 145,
-      "count": 10,
+      "catalog_size": 167,
+      "live_count": 144,
+      "count": 11,
       "models": [
         {
           "id": "big-pickle",
@@ -37,6 +37,28 @@
           "open_weights": false,
           "release_date": "2025-10-17",
           "last_updated": "2025-10-17",
+          "canonical_model_id": null
+        },
+        {
+          "id": "crux-alpha-free",
+          "config_id": "opencode/crux-alpha-free",
+          "name": "Crux-Alpha Free",
+          "description": "Stealth reasoning model, free for a limited time",
+          "context": 1048576,
+          "max_output": 131072,
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "reasoning": true,
+          "tool_call": true,
+          "attachment": true,
+          "open_weights": false,
+          "release_date": "2026-12-30",
+          "last_updated": "2026-12-30",
           "canonical_model_id": null
         },
         {
@@ -240,7 +262,7 @@
       "gateway": "https://opencode.ai/zen/go/v1/models",
       "doc": "https://opencode.ai/v2/docs/console/go/",
       "catalog_size": 56,
-      "live_count": 42,
+      "live_count": 40,
       "count": 2,
       "models": [
         {
