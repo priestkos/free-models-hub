@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:46:02.432Z",
+  "generated_at": "2027-01-01T14:20:16.414Z",
   "sources": [
     "https://openrouter.ai/api/v1/models",
     "https://opencode.ai/zen/v1/models",
@@ -13,7 +13,7 @@
       "key": "openrouter",
       "label": "OpenRouter",
       "endpoint": "https://openrouter.ai/api/v1/models",
-      "live_count": 488,
+      "live_count": 489,
       "count": 0
     },
     {
@@ -34,7 +34,7 @@
       "key": "nous-portal",
       "label": "Nous Portal",
       "endpoint": "https://inference-api.nousresearch.com/v1/models",
-      "live_count": 434,
+      "live_count": 435,
       "count": 0
     },
     {
